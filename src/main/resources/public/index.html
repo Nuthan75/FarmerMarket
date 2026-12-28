@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Farmer Market Information System</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Noto+Sans+Kannada:wght@400;600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="app">
+<aside class="side">
+ <a class="brand" href="#home"><span class="brand-mark">₹</span><span>Farmer<br>Market</span></a>
+ <nav aria-label="Main">
+  <a href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/></svg><span class="l-long">Today's rates</span><span class="l-short">Rates</span></a>
+  <a href="#market"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16l-2 11H6zM9 9l3-6 3 6"/></svg><span class="l-long">Buy produce</span><span class="l-short">Buy</span></a>
+  <a href="#track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19h.1M17 19h.1"/></svg><span class="l-long">Track order</span><span class="l-short">Track</span></a>
+  <a href="#farmer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20v-8M12 12C5 12 5 5 5 5s7 0 7 7zM12 14c7 0 7-7 7-7s-7 0-7 7z"/></svg><span class="l-long">Farmer</span><span class="l-short">Farmer</span></a>
+  <a href="#phone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-3 2a12 12 0 006 6l2-3 5 2v4C11 21 3 13 5 4z"/></svg><span class="l-long">Phone line</span><span class="l-short">Phone</span></a>
+  <a href="#admin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-8 9-8 9s-8-4-8-9V6z"/></svg><span class="l-long">Admin</span><span class="l-short">Admin</span></a>
+ </nav>
+ <button type="button" id="theme" class="plain">Light / dark</button>
+</aside>
+<main class="main"><div class="inner">
+  <div class="top"><button type="button" id="lang" class="plain">ಕನ್ನಡ</button></div>
+  <section id="home">
+    <div class="board">
+      <h1>Today's lowest rates</h1>
+      <p id="today"></p>
+      <svg class="scene" viewBox="0 0 320 110" aria-hidden="true"><circle class="sun" cx="235" cy="48" r="24" fill="#ffd166"/><path d="M0 75Q70 35 150 70T320 55V110H0Z" fill="#4f9d69"/><path d="M0 90Q100 60 200 88T320 80V110H0Z" fill="#2f7a4b"/><path d="M20 110L120 84M75 110L145 85M135 110L172 87M200 110L198 90M265 110L225 89" stroke="#9bd17c" stroke-width="3" fill="none"/><path d="M262 72v-18l14-11 14 11v18Z" fill="#f4f1de"/><path d="M258 56l18-15 18 15" stroke="#b5452f" stroke-width="5" fill="none"/></svg>
+      <ul id="rates"></ul>
+    </div>
+    <h2>Compare today's lowest price</h2>
+    <div id="bars" class="panel"></div>
+    <div class="split">
+      <div>
+        <h2 id="trendTitle">Price over 14 days</h2>
+        <select id="trendCrop" aria-label="Crop for price history"></select>
+        <div id="chart" class="panel"></div>
+      </div>
+      <div>
+        <h2>Notices</h2>
+        <ul id="notices" class="notices"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="market">
+    <h1>Buy produce</h1>
+    <div class="filters">
+      <input id="search" type="search" placeholder="Search village or farmer" aria-label="Search village or farmer">
+      <select id="filterCrop" aria-label="Filter by crop"></select>
+      <select id="sort" aria-label="Sort">
+        <option value="low">Price: low to high</option>
+        <option value="high">Price: high to low</option>
+        <option value="qty">Most stock first</option>
+      </select>
+    </div>
+    <ul id="listings" class="listings"></ul>
+  </section>
+
+  <section id="track">
+    <h1>Track your order</h1>
+    <form id="trackForm" class="panel narrow">
+      <label>Order code <input name="code" required maxlength="6" autocomplete="off"></label>
+      <label>Your phone number <input name="phone" required inputmode="numeric" maxlength="10"></label>
+      <button>Check status</button>
+    </form>
+    <div id="trackResult" class="panel narrow" hidden></div>
+  </section>
+
+  <section id="farmer">
+    <div id="signin">
+      <h1>Farmer sign in</h1>
+      <form id="auth" class="panel narrow">
+        <label>Phone number <input name="phone" required inputmode="numeric" maxlength="10"></label>
+        <label>4-digit PIN <input name="pin" type="password" required inputmode="numeric" maxlength="4"></label>
+        <div id="extra" hidden>
+          <label>Your name <input name="name" maxlength="40"></label>
+          <label>Village <input name="village" maxlength="40"></label>
+        </div>
+        <button id="authButton">Sign in</button>
+        <button type="button" id="switch" class="plain">New farmer? Register</button>
+      </form>
+    </div>
+    <div id="dash" hidden>
+      <div class="bar"><h1 id="hello"></h1><button class="plain" id="farmerOut">Sign out</button></div>
+      <dl id="stats" class="stats"></dl>
+      <h2>Orders from buyers</h2>
+      <div class="scroll panel"><table id="orders"></table></div>
+      <h2>Add or update produce</h2>
+      <form id="produce" class="filters">
+        <select name="crop" aria-label="Crop"></select>
+        <input name="price" required inputmode="numeric" placeholder="Price per kg (₹)" aria-label="Price per kg">
+        <input name="qty" required inputmode="numeric" placeholder="Kilos available" aria-label="Kilos available">
+        <button>Save produce</button>
+      </form>
+      <div class="scroll panel"><table id="mine"></table></div>
+    </div>
+  </section>
+
+  <section id="phone">
+    <h1>Phone line</h1>
+    <p>A practice version of the keypad menu for farmers and buyers without a smartphone. Available in English and ಕನ್ನಡ.</p>
+    <p id="voiceNote" class="error" hidden>This device has no Kannada voice, so Kannada may not be read aloud. The text is shown on the screen.</p>
+    <div class="handset">
+      <p id="screen" aria-live="polite">Press Call to start.</p>
+      <div id="pad"></div>
+      <div class="bar"><button id="call">Call</button><button id="hang" class="danger">Hang up</button></div>
+    </div>
+  </section>
+
+  <section id="admin">
+    <h1>Admin</h1>
+    <form id="adminAuth" class="panel narrow">
+      <label>Admin password <input name="password" type="password" required></label>
+      <button>Sign in</button>
+    </form>
+    <div id="adminDash" hidden>
+      <div class="bar"><dl id="totals" class="stats"></dl><button class="plain" id="adminOut">Sign out</button></div>
+      <h2>Notices</h2>
+      <form id="noticeForm" class="filters">
+        <input name="message" required maxlength="200" placeholder="Write a notice for everyone" aria-label="Notice">
+        <button>Post notice</button>
+      </form>
+      <div class="scroll panel"><table id="adminNotices"></table></div>
+      <h2>Farmers</h2>
+      <div class="scroll panel"><table id="farmers"></table></div>
+      <h2>Recent orders</h2>
+      <div class="scroll panel"><table id="adminOrders"></table></div>
+    </div>
+  </section>
+</div></main>
+</div>
+
+<dialog id="orderDialog">
+  <form id="orderForm">
+    <h2 id="orderTitle"></h2>
+    <label>Kilos <input name="qty" required inputmode="numeric"></label>
+    <p id="orderTotal"></p>
+    <label>Your name <input name="buyer" required maxlength="40"></label>
+    <label>Your phone number <input name="phone" required inputmode="numeric" maxlength="10"></label>
+    <p id="orderError" class="error" role="alert"></p>
+    <div class="bar"><button>Place order</button><button type="button" class="plain" id="orderClose">Close</button></div>
+  </form>
+</dialog>
+
+<button id="chatOpen" aria-expanded="false" aria-controls="chat">Chat help</button>
+<aside id="chat" aria-label="Chat assistant" hidden>
+  <div class="chatHead"><strong>Market assistant</strong>
+    <select id="chatLang" aria-label="Chat language"><option value="en">English</option><option value="kn">ಕನ್ನಡ</option></select>
+    <button id="chatClose" type="button">Close</button></div>
+  <div id="chatLog" aria-live="polite"></div>
+  <div id="chatChips"></div>
+  <form id="chatForm">
+    <input name="message" maxlength="200" autocomplete="off" placeholder="Ask about prices or orders" aria-label="Your message">
+    <button type="button" id="mic" class="plain" hidden>Speak</button>
+    <button>Send</button>
+  </form>
+</aside>
+
+<p id="toast" role="status"></p>
+<script src="/app.js"></script>
+<script src="/i18n.js"></script>
+</body>
+</html>
